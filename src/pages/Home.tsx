@@ -1,325 +1,202 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, TrendingUp, Users, Target, Award } from 'lucide-react';
-import Button from '../components/UI/Button';
-import AnimatedCounter from '../components/UI/AnimatedCounter';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
+import PageTransition from '../components/UI/PageTransition';
+import SectionHeader from '../components/UI/SectionHeader';
+import EditorialLink from '../components/UI/EditorialLink';
+import { profileData } from '../data/profile';
+import { educationData } from '../data/education';
 
 const Home: React.FC = () => {
-  const kpis = [
-    { value: 30, suffix: '%', label: 'Vendor Growth' },
-    { value: 50, suffix: '+', label: 'Hires / 6 mo' },
-    { value: 30, suffix: '%', label: 'Time-to-Hire Reduction', prefix: '-' },
-    { value: 25, suffix: '%', label: 'Throughput Increase', prefix: '+' },
-    { value: 20, suffix: '%', label: 'Retention Boost', prefix: '+' },
-  ];
-
-  const highlights = [
-    {
-      icon: <TrendingUp className="w-8 h-8 text-blue-600" />,
-      metric: '30%',
-      title: 'Vendor Network Expansion',
-      description: 'Accelerated revenue through strategic vendor partnerships',
-      link: '/work/intuites-bench-sales'
-    },
-    {
-      icon: <Users className="w-8 h-8 text-green-600" />,
-      metric: '50+',
-      title: 'Successful Placements',
-      description: 'Built scalable recruitment pipeline with 30% faster hiring',
-      link: '/work/prasquare-pipeline'
-    },
-    {
-      icon: <Target className="w-8 h-8 text-purple-600" />,
-      metric: '25%',
-      title: 'Pipeline Optimization',
-      description: 'Data-driven talent placement with expanded partnerships',
-      link: '/work/screative-optimization'
-    }
-  ];
-
-  const projects = [
-    {
-      title: 'Bench Sales & Revenue Growth',
-      company: 'Intuites',
-      image: 'https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&cs=tinysrgb&w=800',
-      metrics: '30% Vendor Growth • Michigan, Arkansas, Virginia',
-      slug: 'intuites-bench-sales'
-    },
-    {
-      title: 'Scalable Recruitment Pipeline',
-      company: 'Prasquare',
-      image: 'https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=800',
-      metrics: '50+ Hires • 30% Faster TTH • 20% Retention',
-      slug: 'prasquare-pipeline'
-    },
-    {
-      title: 'Talent Pipeline Optimization',
-      company: 'SCreative Solutions',
-      image: 'https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=800',
-      metrics: '25% Throughput • Tier-1 Partnerships',
-      slug: 'screative-optimization'
-    }
-  ];
+  const { home } = profileData;
+  const primaryEducation = educationData[0];
 
   return (
-    <motion.div
-      className="pt-16 lg:pt-20"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-b from-white via-gray-50/50 to-white dark:from-[#0B0F19] dark:via-[#0B0F19]/50 dark:to-[#111827]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <motion.div
-              className="space-y-8"
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
-              <div className="space-y-4">
-                <motion.h1 
-                  className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.4 }}
-                >
-                  <span className="bg-gradient-to-r from-gray-900 via-blue-900 to-purple-900 dark:from-white dark:via-blue-100 dark:to-purple-100 bg-clip-text text-transparent">
-                    Building revenue engines
-                  </span>
-                  <br />
-                  <span className="text-gray-700 dark:text-gray-300">
-                    through data, design thinking, and end-to-end execution.
-                  </span>
-                </motion.h1>
-                
-                <motion.p 
-                  className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.6 }}
-                >
-                  I expand Tier-1 vendor ecosystems, compress time-to-hire, and turn benched talent into billable impact.
-                </motion.p>
+    <PageTransition>
+      {/* Hero */}
+      <section className="pt-12 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32">
+        <div className="editorial-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-end">
+            <div className="lg:col-span-8 space-y-8">
+              <div className="space-y-5">
+                <p className="eyebrow-label">{home.eyebrow}</p>
+                <h1 className="font-serif text-[2.45rem] sm:text-5xl lg:text-[3.6rem] leading-[1.07] tracking-[-0.025em] font-normal text-ink">
+                  {home.heroHeadline}
+                </h1>
+                <p className="text-base sm:text-lg lg:text-[1.15rem] leading-[1.7] text-slateInk max-w-2xl">
+                  {home.heroSupport}
+                </p>
               </div>
 
-              <motion.div 
-                className="flex flex-col sm:flex-row gap-4"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.8 }}
-              >
-                <Button
-                  href="https://calendly.com/bendamanikanta07/30min"
-                  variant="primary"
-                  size="lg"
-                  external
-                  className="group"
-                >
-                  Book a 30-min Call
-                  <ArrowRight size={20} className="ml-2 group-hover:translate-x-1 transition-transform" />
-                </Button>
-                <Button
-                  href="mailto:bendamanikanta@yahoo.com"
-                  variant="outline"
-                  size="lg"
-                >
-                  Email Me
-                </Button>
-              </motion.div>
-            </motion.div>
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <EditorialLink to="/projects" variant="primary">
+                  {home.primaryCta}
+                </EditorialLink>
+                <EditorialLink to="/about" variant="secondary">
+                  {home.secondaryCta}
+                </EditorialLink>
+                <EditorialLink to="/contact" variant="inline" className="px-2 py-2">
+                  {home.tertiaryCta}
+                </EditorialLink>
+              </div>
+            </div>
 
-            {/* KPI Mosaic */}
-            <motion.div
-              className="grid grid-cols-2 lg:grid-cols-3 gap-4"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 1 }}
+            {/* Identity Dossier Column */}
+            <aside
+              aria-label="Profile Summary"
+              className="lg:col-span-4 border border-hairline bg-surface rounded-lg p-6 sm:p-7 space-y-5"
             >
-              {kpis.map((kpi, index) => (
-                <motion.div
-                  key={kpi.label}
-                  className="bg-white/60 dark:bg-white/5 backdrop-blur-sm border border-white/20 dark:border-white/10 rounded-2xl p-6 text-center hover:bg-white/80 dark:hover:bg-white/10 transition-all duration-300"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 1.2 + (index * 0.1) }}
-                  whileHover={{ y: -5, scale: 1.02 }}
+              <div className="flex items-center justify-between border-b border-hairline pb-4">
+                <span className="eyebrow-label">Profile</span>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-warmGrey">
+                  <MapPin size={12} strokeWidth={1.75} />
+                  {profileData.location}
+                </span>
+              </div>
+
+              <div className="space-y-1.5">
+                <p className="font-serif text-xl text-ink">{profileData.name}</p>
+                <p className="text-sm text-slateInk leading-relaxed">{profileData.headline}</p>
+              </div>
+
+              {primaryEducation && (
+                <div className="pt-2 border-t border-hairline space-y-1">
+                  <p className="eyebrow-label">Education</p>
+                  <p className="text-sm text-ink">{primaryEducation.degree}</p>
+                  <p className="text-xs text-warmGrey">
+                    {primaryEducation.institution} · {primaryEducation.period}
+                  </p>
+                </div>
+              )}
+
+              <div className="pt-2 border-t border-hairline flex items-center gap-5 text-sm">
+                <a
+                  href={profileData.links.linkedin.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-slateInk hover:text-accent transition-colors"
                 >
-                  <div className="text-2xl lg:text-3xl font-bold text-blue-600 dark:text-blue-400">
-                    <AnimatedCounter
-                      value={kpi.value}
-                      suffix={kpi.suffix}
-                      prefix={kpi.prefix}
-                    />
-                  </div>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">{kpi.label}</p>
-                </motion.div>
-              ))}
-            </motion.div>
+                  <span>LinkedIn</span>
+                  <ArrowUpRight size={14} strokeWidth={1.75} />
+                </a>
+                <a
+                  href={profileData.links.github.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-slateInk hover:text-accent transition-colors"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight size={14} strokeWidth={1.75} />
+                </a>
+              </div>
+            </aside>
           </div>
         </div>
       </section>
 
-      {/* Highlights Section */}
-      <section className="py-20 bg-gray-50/50 dark:bg-[#111827]/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              Impact Highlights
-            </h2>
-            <p className="text-xl text-gray-600 dark:text-gray-400">
-              Key outcomes from recent engagements
-            </p>
-          </motion.div>
+      {/* Core Focus Pillars */}
+      <section className="border-t border-hairline py-20 sm:py-24">
+        <div className="editorial-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+            <div className="lg:col-span-4">
+              <div className="lg:sticky lg:top-28">
+                <SectionHeader
+                  index="01"
+                  eyebrow="Practice"
+                  title={home.pillarsHeading}
+                  lead={home.pillarsSubheading}
+                  as="h2"
+                />
+              </div>
+            </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {highlights.map((highlight, index) => (
-              <motion.div
-                key={highlight.title}
-                className="group bg-white dark:bg-[#0B0F19] border border-gray-200 dark:border-gray-800 rounded-2xl p-8 hover:shadow-2xl hover:shadow-blue-600/10 transition-all duration-300 cursor-pointer"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                whileHover={{ y: -5 }}
-              >
-                <div className="flex items-center space-x-4 mb-4">
-                  <div className="p-3 bg-gray-100 dark:bg-gray-800 rounded-xl group-hover:scale-110 transition-transform">
-                    {highlight.icon}
-                  </div>
-                  <div className="text-3xl font-bold text-gray-900 dark:text-white">
-                    {highlight.metric}
+            <div className="lg:col-span-8 divide-y divide-hairline border-y border-hairline">
+              {home.pillars.map((pillar) => (
+                <div
+                  key={pillar.index}
+                  className="py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-start"
+                >
+                  <span className="sm:col-span-2 font-mono text-xs text-accent font-medium pt-1">
+                    {pillar.index}
+                  </span>
+                  <div className="sm:col-span-10 space-y-2">
+                    <h3 className="font-serif text-xl sm:text-2xl font-normal text-ink">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-[15.5px] leading-[1.7] text-slateInk">
+                      {pillar.description}
+                    </p>
                   </div>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                  {highlight.title}
-                </h3>
-                <p className="text-gray-600 dark:text-gray-400 mb-4">
-                  {highlight.description}
-                </p>
-                <motion.div
-                  className="text-blue-600 dark:text-blue-400 font-medium flex items-center"
-                  whileHover={{ x: 5 }}
-                >
-                  View case study
-                  <ArrowRight size={16} className="ml-2" />
-                </motion.div>
-              </motion.div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Featured Projects Carousel */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              Featured Projects
-            </h2>
-            <p className="text-xl text-gray-600 dark:text-gray-400">
-              End-to-end solutions that drive measurable growth
-            </p>
-          </motion.div>
+      {/* Editorial Pathways */}
+      <section className="border-t border-hairline py-20 sm:py-24">
+        <div className="editorial-container space-y-12">
+          <SectionHeader
+            index="02"
+            eyebrow="Index"
+            title={home.pathwaysHeading}
+            as="h2"
+          />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project, index) => (
-              <motion.div
-                key={project.slug}
-                className="group bg-white dark:bg-[#0B0F19] border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-blue-600/10 transition-all duration-300"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                whileHover={{ y: -5 }}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {home.pathways.map((item) => (
+              <Link
+                key={item.index}
+                to={item.to}
+                className="group flex flex-col justify-between border border-hairline bg-surface rounded-lg p-7 sm:p-8 transition-colors duration-150 hover:border-hairlineStrong"
               >
-                <div className="aspect-video overflow-hidden">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="eyebrow-label">{item.label}</span>
+                    <span className="font-mono text-xs text-warmGrey group-hover:text-accent transition-colors">
+                      {item.index}
+                    </span>
+                  </div>
+                  <h3 className="font-serif text-2xl font-normal text-ink group-hover:text-accent transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-[15px] leading-[1.7] text-slateInk">{item.description}</p>
+                </div>
+
+                <div className="mt-8 pt-4 border-t border-hairline inline-flex items-center gap-2 text-sm font-medium text-ink group-hover:text-accent transition-colors">
+                  <span>{item.cta}</span>
+                  <ArrowRight
+                    size={15}
+                    strokeWidth={1.75}
+                    className="transition-transform duration-150 group-hover:translate-x-1"
                   />
                 </div>
-                <div className="p-6">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm font-medium text-blue-600 dark:text-blue-400">
-                      {project.company}
-                    </span>
-                    <Award size={16} className="text-gray-400" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                    {project.title}
-                  </h3>
-                  <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">
-                    {project.metrics}
-                  </p>
-                  <motion.div
-                    className="text-blue-600 dark:text-blue-400 font-medium flex items-center"
-                    whileHover={{ x: 5 }}
-                  >
-                    View case study
-                    <ArrowRight size={16} className="ml-2" />
-                  </motion.div>
-                </div>
-              </motion.div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Contact Strip */}
-      <section className="py-20 bg-gradient-to-r from-blue-600 to-purple-600">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            className="text-center"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
-              Ready to accelerate your growth?
-            </h2>
-            <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
-              Let's discuss how I can help expand your vendor ecosystem and optimize your talent pipeline.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                href="https://calendly.com/bendamanikanta07/30min"
-                variant="secondary"
-                size="lg"
-                external
-                className="bg-white text-blue-600 hover:bg-gray-100"
-              >
-                Schedule a Call
-              </Button>
-              <Button
-                href="mailto:bendamanikanta@yahoo.com"
-                variant="outline"
-                size="lg"
-                className="border-white text-white hover:bg-white hover:text-blue-600"
-              >
-                Send Email
-              </Button>
+      {/* Restrained Closing Band */}
+      <section className="border-t border-hairline py-20 sm:py-24 bg-surface/60">
+        <div className="editorial-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8 space-y-3">
+              <p className="eyebrow-label">Open Dialogue</p>
+              <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.15rem] leading-[1.2] font-normal text-ink max-w-2xl">
+                Always open to conversations around new ventures, strategic partnerships, and thoughtful work.
+              </h2>
             </div>
-          </motion.div>
+            <div className="lg:col-span-4 lg:flex lg:justify-end">
+              <EditorialLink to="/contact" variant="primary">
+                Get in touch
+              </EditorialLink>
+            </div>
+          </div>
         </div>
       </section>
-    </motion.div>
+    </PageTransition>
   );
 };
 

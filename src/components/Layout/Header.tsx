@@ -1,9 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Sun, Moon } from 'lucide-react';
+import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
 import { useTheme } from '../../contexts/ThemeContext';
-import Button from '../UI/Button';
+import { profileData } from '../../data/profile';
+
+const navItems = [
+  { name: 'About', href: '/about' },
+  { name: 'Experience', href: '/experience' },
+  { name: 'Ventures', href: '/ventures' },
+  { name: 'Projects', href: '/projects' },
+  { name: 'Insights', href: '/insights' },
+  { name: 'Contact', href: '/contact' },
+];
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -13,143 +22,172 @@ const Header: React.FC = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 16);
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navigation = [
-    { name: 'Home', href: '/' },
-    { name: 'Work', href: '/work' },
-    { name: 'Experience', href: '/experience' },
-    { name: 'About', href: '/about' },
-    { name: 'Contact', href: '/contact' },
-  ];
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const isActiveRoute = (href: string) => {
+    if (href === '/') return location.pathname === '/';
+    return location.pathname === href || location.pathname.startsWith(`${href}/`);
+  };
 
   return (
-    <motion.header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/80 dark:bg-[#0B0F19]/80 backdrop-blur-xl border-b border-gray-200/20 dark:border-white/10'
-          : 'bg-transparent'
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
+        isScrolled || isMobileMenuOpen
+          ? 'bg-canvas/95 backdrop-blur-md border-b border-hairline'
+          : 'bg-canvas/80 backdrop-blur-sm border-b border-transparent'
       }`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
     >
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 lg:h-20">
-          {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2">
-            <motion.div
-              className="text-xl lg:text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
-              whileHover={{ scale: 1.05 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 17 }}
-            >
-              MANIKANTA BENDA
-            </motion.div>
+      <nav aria-label="Primary Navigation" className="editorial-container">
+        <div className="flex items-center justify-between h-20">
+          {/* Wordmark */}
+          <Link
+            to="/"
+            className="group inline-flex items-center gap-3 text-ink focus-visible:rounded-sm"
+          >
+            <span className="inline-flex h-8 w-8 items-center justify-center border border-hairlineStrong bg-surface font-mono text-xs font-medium tracking-wider text-ink transition-colors group-hover:border-accent group-hover:text-accent">
+              {profileData.monogram}
+            </span>
+            <span className="font-serif text-lg sm:text-[1.15rem] font-medium tracking-tight text-ink">
+              {profileData.name}
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-1">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                to={item.href}
-                className={`relative px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                  location.pathname === item.href
-                    ? 'text-blue-600 dark:text-blue-400'
-                    : 'text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400'
-                }`}
-              >
-                {location.pathname === item.href && (
-                  <motion.div
-                    className="absolute inset-0 bg-blue-50 dark:bg-blue-900/20 rounded-lg"
-                    layoutId="activeNavItem"
-                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                  />
-                )}
-                <span className="relative z-10">{item.name}</span>
-              </Link>
-            ))}
+          <div className="hidden md:flex items-center gap-7 lg:gap-8">
+            {navItems.map((item) => {
+              const active = isActiveRoute(item.href);
+              return (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className={`relative py-2 text-[14px] font-medium transition-colors duration-150 ${
+                    active ? 'text-ink' : 'text-warmGrey hover:text-ink'
+                  }`}
+                >
+                  <span>{item.name}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="nav-active-underline"
+                      className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-accent"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                </Link>
+              );
+            })}
           </div>
 
-          {/* Right side actions */}
-          <div className="flex items-center space-x-4">
-            <motion.button
+          {/* Right Controls */}
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
               onClick={toggleTheme}
-              className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+              title={theme === 'light' ? 'Dark theme' : 'Light theme'}
+              className="inline-flex items-center gap-2 h-9 px-3 border border-hairline bg-surface text-slateInk hover:text-ink hover:border-hairlineStrong transition-colors duration-150 rounded-md text-xs font-mono"
             >
-              {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
-            </motion.button>
+              {theme === 'light' ? <Moon size={14} strokeWidth={1.75} /> : <Sun size={14} strokeWidth={1.75} />}
+              <span className="hidden sm:inline">{theme === 'light' ? 'Dark' : 'Light'}</span>
+            </button>
 
-            <div className="hidden lg:flex items-center space-x-3">
-              <Button
-                href="https://calendly.com/bendamanikanta07/30min"
-                variant="primary"
-                size="sm"
-                external
-              >
-                Book a Call
-              </Button>
-            </div>
-
-            {/* Mobile menu button */}
-            <motion.button
-              className="lg:hidden p-2"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              whileTap={{ scale: 0.95 }}
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+              aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMobileMenuOpen}
+              className="md:hidden inline-flex items-center justify-center h-9 w-9 border border-hairline bg-surface text-ink rounded-md hover:border-hairlineStrong transition-colors"
             >
-              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </motion.button>
+              {isMobileMenuOpen ? <X size={18} strokeWidth={1.75} /> : <Menu size={18} strokeWidth={1.75} />}
+            </button>
           </div>
         </div>
+      </nav>
 
-        {/* Mobile Navigation */}
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div
-              className="lg:hidden absolute top-full left-0 right-0 bg-white dark:bg-[#0B0F19] border-b border-gray-200 dark:border-gray-800 shadow-lg"
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.2 }}
-            >
-              <div className="px-4 py-4 space-y-2">
-                {navigation.map((item) => (
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="md:hidden overflow-hidden border-t border-hairline bg-canvas"
+          >
+            <div className="editorial-container py-6 space-y-1">
+              <Link
+                to="/"
+                className={`flex items-center justify-between py-3 border-b border-hairline text-base font-medium transition-colors ${
+                  isActiveRoute('/') ? 'text-accent' : 'text-ink'
+                }`}
+              >
+                <span>Home</span>
+                <span className="font-mono text-[11px] text-warmGrey">00</span>
+              </Link>
+              {navItems.map((item, idx) => {
+                const active = isActiveRoute(item.href);
+                return (
                   <Link
                     key={item.name}
                     to={item.href}
-                    className={`block px-4 py-3 rounded-lg text-base font-medium transition-colors ${
-                      location.pathname === item.href
-                        ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20'
-                        : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800'
+                    className={`flex items-center justify-between py-3 border-b border-hairline text-base font-medium transition-colors ${
+                      active ? 'text-accent' : 'text-ink'
                     }`}
-                    onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    {item.name}
+                    <span>{item.name}</span>
+                    <span className="font-mono text-[11px] text-warmGrey">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
                   </Link>
-                ))}
-                <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
-                  <Button
-                    href="https://calendly.com/bendamanikanta07/30min"
-                    variant="primary"
-                    size="sm"
-                    external
-                    className="w-full"
+                );
+              })}
+
+              <div className="pt-5 flex items-center justify-between text-xs text-warmGrey">
+                <span>{profileData.location}</span>
+                <div className="flex items-center gap-4">
+                  <a
+                    href={profileData.links.linkedin.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-ink transition-colors"
                   >
-                    Book a Call
-                  </Button>
+                    LinkedIn
+                    <ArrowUpRight size={12} />
+                  </a>
+                  <a
+                    href={profileData.links.github.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-ink transition-colors"
+                  >
+                    GitHub
+                    <ArrowUpRight size={12} />
+                  </a>
                 </div>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </nav>
-    </motion.header>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 };
 

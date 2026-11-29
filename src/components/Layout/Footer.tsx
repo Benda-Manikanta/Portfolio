@@ -1,42 +1,51 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Mail, Linkedin, Calendar, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, MapPin } from 'lucide-react';
+import { profileData } from '../../data/profile';
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
+  const links = [
+    { name: 'Home', to: '/' },
+    { name: 'About', to: '/about' },
+    { name: 'Experience', to: '/experience' },
+    { name: 'Ventures', to: '/ventures' },
+    { name: 'Projects', to: '/projects' },
+    { name: 'Insights', to: '/insights' },
+    { name: 'Contact', to: '/contact' },
+  ];
+
   return (
-    <footer className="bg-gray-50 dark:bg-[#111827] border-t border-gray-200 dark:border-gray-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Brand */}
-          <div className="space-y-4">
-            <motion.div
-              className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
-              whileHover={{ scale: 1.05 }}
-            >
-              MANIKANTA BENDA
-            </motion.div>
-            <p className="text-gray-600 dark:text-gray-400 max-w-md">
-              Building revenue engines through data, design thinking, and end-to-end execution.
+    <footer className="border-t border-hairline bg-canvas">
+      <div className="editorial-container py-14 sm:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
+          {/* Identity */}
+          <div className="md:col-span-5 space-y-4">
+            <Link to="/" className="inline-flex items-center gap-3">
+              <span className="inline-flex h-8 w-8 items-center justify-center border border-hairlineStrong bg-surface font-mono text-xs font-medium text-ink">
+                {profileData.monogram}
+              </span>
+              <span className="font-serif text-xl font-medium text-ink">{profileData.name}</span>
+            </Link>
+            <p className="text-sm text-slateInk leading-relaxed max-w-sm">
+              {profileData.headline}
+            </p>
+            <p className="inline-flex items-center gap-1.5 font-mono text-xs text-warmGrey">
+              <MapPin size={13} strokeWidth={1.75} />
+              <span>{profileData.location}</span>
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div className="space-y-4">
-            <h3 className="font-semibold text-gray-900 dark:text-white">Quick Links</h3>
-            <nav className="flex flex-col space-y-2">
-              {[
-                { name: 'Work', href: '/work' },
-                { name: 'Experience', href: '/experience' },
-                { name: 'About', href: '/about' },
-                { name: 'Contact', href: '/contact' },
-              ].map((item) => (
+          {/* Navigation */}
+          <div className="md:col-span-3 space-y-3">
+            <h2 className="eyebrow-label">Navigation</h2>
+            <nav aria-label="Footer Navigation" className="grid grid-cols-2 md:grid-cols-1 gap-y-2.5 gap-x-4">
+              {links.map((item) => (
                 <Link
                   key={item.name}
-                  to={item.href}
-                  className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                  to={item.to}
+                  className="text-sm text-slateInk hover:text-accent transition-colors w-fit"
                 >
                   {item.name}
                 </Link>
@@ -44,54 +53,41 @@ const Footer: React.FC = () => {
             </nav>
           </div>
 
-          {/* Contact */}
-          <div className="space-y-4">
-            <h3 className="font-semibold text-gray-900 dark:text-white">Get in Touch</h3>
-            <div className="flex flex-col space-y-3">
-              <motion.a
-                href="mailto:bendamanikanta@yahoo.com"
-                className="flex items-center space-x-3 text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                whileHover={{ x: 5 }}
+          {/* Direct Channels */}
+          <div className="md:col-span-4 space-y-3">
+            <h2 className="eyebrow-label">Connect</h2>
+            <div className="flex flex-col gap-3 text-sm">
+              <a
+                href={`mailto:${profileData.email}`}
+                className="text-slateInk hover:text-accent transition-colors w-fit"
               >
-                <Mail size={18} />
-                <span>bendamanikanta@yahoo.com</span>
-              </motion.a>
-              <motion.a
-                href="https://www.linkedin.com/in/manikanta0320/"
+                {profileData.email}
+              </a>
+              <a
+                href={profileData.links.linkedin.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center space-x-3 text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                whileHover={{ x: 5 }}
+                className="inline-flex items-center gap-1.5 text-slateInk hover:text-accent transition-colors w-fit"
               >
-                <Linkedin size={18} />
-                <span>Connect on LinkedIn</span>
-                <ExternalLink size={14} />
-              </motion.a>
-              <motion.a
-                href="https://calendly.com/bendamanikanta07/30min"
+                <span>{profileData.links.linkedin.label}</span>
+                <ArrowUpRight size={14} strokeWidth={1.75} />
+              </a>
+              <a
+                href={profileData.links.github.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center space-x-3 text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                whileHover={{ x: 5 }}
+                className="inline-flex items-center gap-1.5 text-slateInk hover:text-accent transition-colors w-fit"
               >
-                <Calendar size={18} />
-                <span>Schedule a Call</span>
-                <ExternalLink size={14} />
-              </motion.a>
+                <span>{profileData.links.github.label}</span>
+                <ArrowUpRight size={14} strokeWidth={1.75} />
+              </a>
             </div>
           </div>
         </div>
 
-        <div className="mt-8 pt-8 border-t border-gray-200 dark:border-gray-700 flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
-          <p className="text-gray-500 dark:text-gray-400 text-sm">
-            © {currentYear} Manikanta Benda. All rights reserved.
-          </p>
-          <Link
-            to="/privacy"
-            className="text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 text-sm transition-colors"
-          >
-            Privacy Policy
-          </Link>
+        <div className="mt-12 pt-6 border-t border-hairline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-warmGrey">
+          <p>© {currentYear} {profileData.name}. All rights reserved.</p>
+          <p className="font-mono">{profileData.domain}</p>
         </div>
       </div>
     </footer>
