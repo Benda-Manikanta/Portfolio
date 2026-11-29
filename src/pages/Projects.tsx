@@ -5,8 +5,18 @@ import ProjectShowcase from '../components/UI/ProjectShowcase';
 import EditorialLink from '../components/UI/EditorialLink';
 import { projectsData, projectFramework } from '../data/projects';
 import { profileData } from '../data/profile';
+import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 const Projects: React.FC = () => {
+  const githubProfile = profileData.socialProfiles.find((s) => s.id === 'github');
+
+  useDocumentMeta({
+    title: `Projects — ${profileData.name}`,
+    description:
+      'Expandable showcase reserved for confirmed projects covering project overview, scope, engineering disciplines, tools, approach, and verified deliverables.',
+    canonicalPath: '/projects',
+  });
+
   return (
     <PageTransition>
       {/* Header */}
@@ -48,12 +58,14 @@ const Projects: React.FC = () => {
 
               <div className="lg:col-span-8 space-y-5 max-w-proseEditorial">
                 <p className="text-[15.5px] leading-[1.7] text-slateInk">
-                  This showcase is reserved strictly for confirmed projects cleared for public sharing. Detailed case write-ups covering role, objectives, approach, and verified outcomes are added here as initiatives conclude or are approved for publication.
+                  This showcase is reserved strictly for confirmed projects cleared for public sharing. Detailed case write-ups covering role, objectives, approach, and verified outcomes will appear here as work is approved for publication.
                 </p>
                 <div className="flex flex-wrap items-center gap-6 pt-1">
-                  <EditorialLink href={profileData.links.github.href} external variant="secondary">
-                    Browse public GitHub
-                  </EditorialLink>
+                  {githubProfile && (
+                    <EditorialLink href={githubProfile.href} external variant="secondary">
+                      Browse public GitHub
+                    </EditorialLink>
+                  )}
                   <EditorialLink to="/contact" variant="inline">
                     Request relevant context
                   </EditorialLink>

@@ -4,10 +4,18 @@ import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import PageTransition from '../components/UI/PageTransition';
 import EditorialLink from '../components/UI/EditorialLink';
 import { projectsData } from '../data/projects';
+import { profileData } from '../data/profile';
+import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 const ProjectDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const project = projectsData.find((item) => item.slug === slug);
+
+  useDocumentMeta({
+    title: project ? `${project.title} — ${profileData.name}` : `Projects — ${profileData.name}`,
+    description: project ? project.summary : 'Confirmed project documentation.',
+    canonicalPath: slug ? `/projects/${slug}` : '/projects',
+  });
 
   if (!project) {
     return (
@@ -19,7 +27,7 @@ const ProjectDetail: React.FC = () => {
               Project record not found
             </h1>
             <p className="text-base text-slateInk leading-relaxed">
-              The project you requested is either private or has not been published yet.
+              The project you requested is private or has not been cleared for public publication.
             </p>
             <EditorialLink to="/projects" variant="secondary">
               Return to Projects
@@ -34,7 +42,6 @@ const ProjectDetail: React.FC = () => {
     <PageTransition>
       <article className="pt-10 pb-24 sm:pt-16">
         <div className="editorial-container space-y-14">
-          {/* Back link */}
           <div>
             <Link
               to="/projects"
@@ -45,18 +52,13 @@ const ProjectDetail: React.FC = () => {
             </Link>
           </div>
 
-          {/* Header */}
           <header className="space-y-6 border-b border-hairline pb-12">
             <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-warmGrey">
-              <span className="text-accent">{project.category}</span>
+              <span className="text-accent">{project.industry}</span>
+              <span>·</span>
+              <span>{project.category}</span>
               <span>·</span>
               <span>{project.year}</span>
-              {project.organization && (
-                <>
-                  <span>·</span>
-                  <span>{project.organization}</span>
-                </>
-              )}
             </div>
 
             <h1 className="font-serif text-3xl sm:text-5xl leading-[1.1] tracking-[-0.02em] font-normal text-ink max-w-3xl">
@@ -66,23 +68,42 @@ const ProjectDetail: React.FC = () => {
             <p className="text-lg text-slateInk leading-[1.7] max-w-2xl">{project.summary}</p>
           </header>
 
-          {/* Body Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-8 space-y-10">
               <section className="space-y-3">
-                <h2 className="eyebrow-label">Description</h2>
+                <h2 className="eyebrow-label">Project Overview</h2>
                 <p className="text-base sm:text-[17px] leading-[1.75] text-slateInk">
-                  {project.description}
+                  {project.overview}
                 </p>
               </section>
 
-              {project.objectives.length > 0 && (
+              {project.scopeOfWork.length > 0 && (
                 <section className="space-y-3 pt-6 border-t border-hairline">
-                  <h2 className="eyebrow-label">Objectives</h2>
+                  <h2 className="eyebrow-label">Scope of Work</h2>
                   <ul className="space-y-2.5">
-                    {project.objectives.map((item, i) => (
-                      <li key={i} className="flex items-start gap-3 text-base text-slateInk leading-[1.7]">
+                    {project.scopeOfWork.map((item, i) => (
+                      <li
+                        key={i}
+                        className="flex items-start gap-3 text-base text-slateInk leading-[1.7]"
+                      >
                         <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-accent shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              {project.challenges.length > 0 && (
+                <section className="space-y-3 pt-6 border-t border-hairline">
+                  <h2 className="eyebrow-label">Challenges</h2>
+                  <ul className="space-y-2.5">
+                    {project.challenges.map((item, i) => (
+                      <li
+                        key={i}
+                        className="flex items-start gap-3 text-base text-slateInk leading-[1.7]"
+                      >
+                        <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-hairlineStrong shrink-0" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -95,7 +116,27 @@ const ProjectDetail: React.FC = () => {
                   <h2 className="eyebrow-label">Approach</h2>
                   <ul className="space-y-2.5">
                     {project.approach.map((item, i) => (
-                      <li key={i} className="flex items-start gap-3 text-base text-slateInk leading-[1.7]">
+                      <li
+                        key={i}
+                        className="flex items-start gap-3 text-base text-slateInk leading-[1.7]"
+                      >
+                        <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-accent shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              {project.deliverables.length > 0 && (
+                <section className="space-y-3 pt-6 border-t border-hairline">
+                  <h2 className="eyebrow-label">Deliverables</h2>
+                  <ul className="space-y-2.5">
+                    {project.deliverables.map((item, i) => (
+                      <li
+                        key={i}
+                        className="flex items-start gap-3 text-base text-slateInk leading-[1.7]"
+                      >
                         <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-hairlineStrong shrink-0" />
                         <span>{item}</span>
                       </li>
@@ -104,12 +145,15 @@ const ProjectDetail: React.FC = () => {
                 </section>
               )}
 
-              {project.outcomes.length > 0 && (
+              {project.outcome.length > 0 && (
                 <section className="space-y-3 pt-6 border-t border-hairline">
-                  <h2 className="eyebrow-label">Outcomes</h2>
+                  <h2 className="eyebrow-label">Outcome</h2>
                   <ul className="space-y-2.5">
-                    {project.outcomes.map((item, i) => (
-                      <li key={i} className="flex items-start gap-3 text-base text-ink leading-[1.7]">
+                    {project.outcome.map((item, i) => (
+                      <li
+                        key={i}
+                        className="flex items-start gap-3 text-base text-ink leading-[1.7]"
+                      >
                         <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-accent shrink-0" />
                         <span>{item}</span>
                       </li>
@@ -123,9 +167,16 @@ const ProjectDetail: React.FC = () => {
                   <h2 className="eyebrow-label">Visuals</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     {project.images.map((img, i) => (
-                      <figure key={i} className="border border-hairline rounded-lg overflow-hidden bg-surface">
+                      <figure
+                        key={i}
+                        className="border border-hairline rounded-lg overflow-hidden bg-surface"
+                      >
                         <div className="aspect-[16/10] bg-subtle">
-                          <img src={img.src} alt={img.alt} className="w-full h-full object-cover" />
+                          <img
+                            src={img.src}
+                            alt={img.alt}
+                            className="w-full h-full object-cover"
+                          />
                         </div>
                         {img.caption && (
                           <figcaption className="px-4 py-2.5 text-xs text-warmGrey border-t border-hairline">
@@ -139,25 +190,49 @@ const ProjectDetail: React.FC = () => {
               )}
             </div>
 
-            {/* Sidebar */}
             <aside className="lg:col-span-4">
               <div className="border border-hairline bg-surface rounded-lg p-6 space-y-5 lg:sticky lg:top-28">
                 <div className="space-y-1">
-                  <p className="eyebrow-label">My Role</p>
-                  <p className="text-sm font-medium text-ink">{project.role}</p>
+                  <p className="eyebrow-label">Industry</p>
+                  <p className="text-sm font-medium text-ink">{project.industry}</p>
                 </div>
 
-                {project.organization && (
-                  <div className="pt-4 border-t border-hairline space-y-1">
-                    <p className="eyebrow-label">Organization</p>
-                    <p className="text-sm text-slateInk">{project.organization}</p>
+                <div className="pt-4 border-t border-hairline space-y-1">
+                  <p className="eyebrow-label">Role</p>
+                  <p className="text-sm text-slateInk">{project.role}</p>
+                </div>
+
+                {project.engineeringDisciplines.length > 0 && (
+                  <div className="pt-4 border-t border-hairline space-y-2">
+                    <p className="eyebrow-label">Disciplines</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.engineeringDisciplines.map((d) => (
+                        <span
+                          key={d}
+                          className="px-2 py-0.5 text-xs font-mono text-slateInk border border-hairline rounded bg-canvas"
+                        >
+                          {d}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 )}
 
-                <div className="pt-4 border-t border-hairline space-y-1">
-                  <p className="eyebrow-label">Timeframe</p>
-                  <p className="text-sm font-mono text-slateInk">{project.year}</p>
-                </div>
+                {project.toolsAndTechnologies.length > 0 && (
+                  <div className="pt-4 border-t border-hairline space-y-2">
+                    <p className="eyebrow-label">Tools &amp; Technologies</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.toolsAndTechnologies.map((t) => (
+                        <span
+                          key={t}
+                          className="px-2 py-0.5 text-xs font-mono text-slateInk border border-hairline rounded bg-canvas"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {project.externalLinks && project.externalLinks.length > 0 && (
                   <div className="pt-4 border-t border-hairline space-y-2.5">

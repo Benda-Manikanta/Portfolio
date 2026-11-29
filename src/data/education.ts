@@ -2,18 +2,18 @@ import { EducationItem } from '../types/portfolio';
 
 /**
  * Verified academic background data.
- * Add honors, relevant coursework, or additional programs when confirmed.
+ * Keep only verified degree, institution, university, and graduation details.
  */
 export const educationData: EducationItem[] = [
   {
     id: 'osmania-university',
-    institution: 'Osmania University',
-    degree: 'Bachelor of Computer Science',
-    field: 'Computer Science',
-    period: '2022',
+    degree: 'Bachelor of Science (B.Sc. MECS)',
+    institution: 'Aurora Degree & PG College',
+    university: 'Osmania University',
+    graduationYear: '2022',
     location: 'Hyderabad, India',
     notes: [
-      'Built foundational grounding in software systems, problem-solving, and structured analytical thinking.',
+      'Completed undergraduate studies in Mathematics, Electronics, and Computer Science under Osmania University.',
     ],
   },
 ];

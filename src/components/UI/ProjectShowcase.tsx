@@ -55,23 +55,21 @@ const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ projects }) => {
           return (
             <article key={project.id} className="py-8">
               <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-start">
-                {/* Metadata */}
                 <div className="md:col-span-4 space-y-1.5">
-                  <div className="flex items-center gap-2.5 font-mono text-xs text-warmGrey">
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-warmGrey">
                     <span className="text-accent font-medium">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <span>/</span>
-                    <span>{project.year}</span>
+                    <span>{project.industry}</span>
                     <span>·</span>
-                    <span>{project.category}</span>
+                    <span>{project.year}</span>
                   </div>
                   {project.organization && (
                     <p className="text-sm text-slateInk">{project.organization}</p>
                   )}
                 </div>
 
-                {/* Title & Expand Control */}
                 <div className="md:col-span-8 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                     <div className="space-y-2">
@@ -99,7 +97,6 @@ const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ projects }) => {
 
                   <p className="text-[15.5px] leading-[1.7] text-slateInk">{project.summary}</p>
 
-                  {/* Expandable Case Breakdown */}
                   <AnimatePresence initial={false}>
                     {isExpanded && (
                       <motion.div
@@ -111,23 +108,74 @@ const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ projects }) => {
                       >
                         <div className="pt-6 mt-2 border-t border-hairline space-y-6">
                           <div className="space-y-2">
-                            <h4 className="eyebrow-label">Context &amp; Overview</h4>
+                            <h4 className="eyebrow-label">Project Overview</h4>
                             <p className="text-[15px] leading-[1.7] text-slateInk">
-                              {project.description}
+                              {project.overview}
                             </p>
                           </div>
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                            {project.objectives.length > 0 && (
+                            {project.engineeringDisciplines.length > 0 && (
+                              <div className="space-y-2">
+                                <h4 className="eyebrow-label">Engineering Disciplines</h4>
+                                <div className="flex flex-wrap gap-1.5">
+                                  {project.engineeringDisciplines.map((d) => (
+                                    <span
+                                      key={d}
+                                      className="px-2.5 py-1 text-xs font-mono text-slateInk border border-hairline rounded bg-surface"
+                                    >
+                                      {d}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+
+                            {project.toolsAndTechnologies.length > 0 && (
+                              <div className="space-y-2">
+                                <h4 className="eyebrow-label">Tools &amp; Technologies</h4>
+                                <div className="flex flex-wrap gap-1.5">
+                                  {project.toolsAndTechnologies.map((t) => (
+                                    <span
+                                      key={t}
+                                      className="px-2.5 py-1 text-xs font-mono text-slateInk border border-hairline rounded bg-surface"
+                                    >
+                                      {t}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            {project.scopeOfWork.length > 0 && (
                               <div className="space-y-2.5">
-                                <h4 className="eyebrow-label">Objectives</h4>
+                                <h4 className="eyebrow-label">Scope of Work</h4>
                                 <ul className="space-y-2">
-                                  {project.objectives.map((item, i) => (
+                                  {project.scopeOfWork.map((item, i) => (
                                     <li
                                       key={i}
                                       className="flex items-start gap-2.5 text-sm leading-[1.65] text-slateInk"
                                     >
                                       <span className="mt-2 h-1 w-1 rounded-full bg-accent shrink-0" />
+                                      <span>{item}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+
+                            {project.challenges.length > 0 && (
+                              <div className="space-y-2.5">
+                                <h4 className="eyebrow-label">Challenges</h4>
+                                <ul className="space-y-2">
+                                  {project.challenges.map((item, i) => (
+                                    <li
+                                      key={i}
+                                      className="flex items-start gap-2.5 text-sm leading-[1.65] text-slateInk"
+                                    >
+                                      <span className="mt-2 h-1 w-1 rounded-full bg-hairlineStrong shrink-0" />
                                       <span>{item}</span>
                                     </li>
                                   ))}
@@ -144,6 +192,23 @@ const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ projects }) => {
                                       key={i}
                                       className="flex items-start gap-2.5 text-sm leading-[1.65] text-slateInk"
                                     >
+                                      <span className="mt-2 h-1 w-1 rounded-full bg-accent shrink-0" />
+                                      <span>{item}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+
+                            {project.deliverables.length > 0 && (
+                              <div className="space-y-2.5">
+                                <h4 className="eyebrow-label">Deliverables</h4>
+                                <ul className="space-y-2">
+                                  {project.deliverables.map((item, i) => (
+                                    <li
+                                      key={i}
+                                      className="flex items-start gap-2.5 text-sm leading-[1.65] text-slateInk"
+                                    >
                                       <span className="mt-2 h-1 w-1 rounded-full bg-hairlineStrong shrink-0" />
                                       <span>{item}</span>
                                     </li>
@@ -153,11 +218,11 @@ const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ projects }) => {
                             )}
                           </div>
 
-                          {project.outcomes.length > 0 && (
+                          {project.outcome.length > 0 && (
                             <div className="space-y-2.5 bg-surface border border-hairline rounded-md p-5">
-                              <h4 className="eyebrow-label">Outcomes</h4>
+                              <h4 className="eyebrow-label">Outcome</h4>
                               <ul className="space-y-2">
-                                {project.outcomes.map((item, i) => (
+                                {project.outcome.map((item, i) => (
                                   <li
                                     key={i}
                                     className="flex items-start gap-2.5 text-sm leading-[1.65] text-ink"

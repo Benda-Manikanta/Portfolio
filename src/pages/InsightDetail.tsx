@@ -4,10 +4,18 @@ import { ArrowLeft } from 'lucide-react';
 import PageTransition from '../components/UI/PageTransition';
 import EditorialLink from '../components/UI/EditorialLink';
 import { insightsData } from '../data/insights';
+import { profileData } from '../data/profile';
+import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 const InsightDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const article = insightsData.find((item) => item.slug === slug);
+
+  useDocumentMeta({
+    title: article ? `${article.title} — ${profileData.name}` : `Insights — ${profileData.name}`,
+    description: article ? article.excerpt : 'Thoughts, Ideas & Perspectives.',
+    canonicalPath: slug ? `/insights/${slug}` : '/insights',
+  });
 
   if (!article) {
     return (

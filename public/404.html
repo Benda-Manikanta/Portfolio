@@ -4,8 +4,12 @@
     <meta charset="utf-8" />
     <title>Manikanta Benda</title>
     <script>
-      var pathSegmentsToKeep = 0;
       var l = window.location;
+      var segments = l.pathname.split('/').filter(Boolean);
+      var pathSegmentsToKeep =
+        l.hostname.endsWith('github.io') && segments.length > 0 && segments[0] === 'Portfolio'
+          ? 1
+          : 0;
       l.replace(
         l.protocol +
           '//' +

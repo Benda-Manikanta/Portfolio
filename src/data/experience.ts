@@ -1,68 +1,111 @@
-import { ExperienceItem } from '../types/portfolio';
+import { ExperienceItem, WorkAreaItem } from '../types/portfolio';
 
 /**
- * Editable professional timeline data.
- *
- * NOTE: Official start/end months and formal titles from earlier roles should be
- * added here only once verified. Current entries avoid unverified dates
- * and keep descriptions focused strictly on business development.
+ * Core areas of professional work and responsibilities.
+ * Intentionally structured without employment dates, durations, or unverified job titles.
  */
-export const experienceData: ExperienceItem[] = [
+export const workAreasData: WorkAreaItem[] = [
   {
-    id: 'independent-founder',
-    organization: 'Independent Ventures & Strategy',
-    role: 'Founder & Business Development',
-    period: 'Current',
-    location: 'Hyderabad, India',
-    current: true,
+    id: 'business-development-growth',
+    index: '01',
+    area: 'Business Development & Expansion',
     summary:
-      'Leading independent venture exploration, opportunity research, and strategic business development focused on building durable commercial initiatives.',
-    focusAreas: [
-      'Conducting structured market and opportunity research to identify practical business problems.',
-      'Developing strategic partnerships with founders, operators, and prospective commercial stakeholders.',
-      'Shaping product direction, positioning, and early go-to-market foundations for new initiatives.',
+      'Identifying new commercial avenues, expanding client and partner reach, and supporting business growth through steady outreach and follow-through.',
+    responsibilities: [
+      'Business Development',
+      'Business Growth and Expansion',
     ],
   },
   {
-    id: 'screative-solutions',
-    organization: 'SCreative Software Solutions',
-    role: 'Business Development',
-    period: 'Prior Experience',
-    location: 'Remote',
+    id: 'relationships-stakeholders',
+    index: '02',
+    area: 'Business Relationships & Stakeholder Engagement',
     summary:
-      'Focused on business development, partner ecosystem coordination, and structured operational workflows to support commercial growth.',
+      'Building and maintaining straightforward professional relationships with founders, business owners, clients, and project teams.',
+    responsibilities: [
+      'Business Relationships',
+      'Stakeholder Engagement',
+    ],
+  },
+  {
+    id: 'partnerships-opportunity-research',
+    index: '03',
+    area: 'Opportunity Research & Strategic Partnerships',
+    summary:
+      'Studying target markets, assessing practical business opportunities, and developing collaborative partnerships built on mutual value.',
+    responsibilities: [
+      'Opportunity Research',
+      'Strategic Partnerships',
+    ],
+  },
+  {
+    id: 'operations-communication',
+    index: '04',
+    area: 'Business Operations & Communication',
+    summary:
+      'Maintaining organized reporting routines, coordinating proposals, and keeping communication clear across active engagements.',
+    responsibilities: [
+      'Business Operations',
+      'Business Communication',
+    ],
+  },
+];
+
+/**
+ * Chronological progression of organizations and initiatives (earliest first, current venture last).
+ * Excludes employment dates, joining/leaving dates, durations, and unverified official designations.
+ */
+export const experienceData: ExperienceItem[] = [
+  {
+    id: 'intuites',
+    organization: 'Intuites',
+    focusLabel: 'Business Development & Opportunity Research',
+    location: 'On-site',
+    summary:
+      'Worked on market research, partner outreach, and building initial commercial relationships.',
     focusAreas: [
-      'Supported strategic partner outreach and long-term account relationship management.',
-      'Structured reporting and internal coordination workflows across active client engagements.',
-      'Collaborated on commercial strategy and new market development.',
+      'Researched target markets and initiated new partner conversations.',
+      'Supported proposal coordination, business discussions, and follow-up communication.',
+      'Focused on maintaining steady, reliable partner relationships.',
     ],
   },
   {
     id: 'prasquare',
     organization: 'Prasquare',
-    role: 'Business Development',
-    period: 'Prior Experience',
-    location: 'Remote',
+    focusLabel: 'Business Development & Stakeholder Engagement',
+    location: 'On-site',
     summary:
-      'Worked on commercial pipeline coordination, client communication, and partnership execution across ongoing business initiatives.',
+      'Focused on stakeholder alignment, client communication, and organized commercial coordination across ongoing work.',
     focusAreas: [
-      'Coordinated end-to-end client communication and stakeholder alignment.',
-      'Built structured tracking workflows to support responsive business operations.',
-      'Focused on retention and consistent delivery quality across partner relationships.',
+      'Maintained regular client communication and consistent follow-through.',
+      'Supported structured tracking routines to keep daily business operations responsive.',
+      'Contributed to commercial growth and ongoing partner coordination.',
     ],
   },
   {
-    id: 'intuites',
-    organization: 'Intuites',
-    role: 'Business Development',
-    period: 'Earlier Experience',
-    location: 'Remote',
+    id: 'screative-solutions',
+    organization: 'SCreative Software Solutions',
+    focusLabel: 'Business Development & Operations',
+    location: 'On-site',
     summary:
-      'Contributed to partner network growth, market outreach, and commercial relationship development.',
+      'Worked across business development, stakeholder engagement, structured reporting, and operational coordination.',
     focusAreas: [
-      'Researched target markets and developed new commercial partner relationships.',
-      'Supported full-cycle outreach, proposal coordination, and commercial discussions.',
-      'Managed ongoing partner communications and relationship continuity.',
+      'Managed partner outreach, business communication, and ongoing relationship continuity.',
+      'Organized reporting workflows and coordination across active commercial work.',
+      'Contributed to market research and broader partner development.',
+    ],
+  },
+  {
+    id: 'port-ai-engineers',
+    organization: 'PORT AI ENGINEERS PRIVATE LIMITED',
+    focusLabel: 'Co-Founder · Current Venture',
+    location: 'Hyderabad, India',
+    summary:
+      'Co-leading company direction, business development, EPC and client relationships, opportunity research, and commercial operations.',
+    focusAreas: [
+      'Guiding commercial strategy, positioning, and new business initiatives.',
+      'Building strategic partnerships with EPC companies, industrial clients, and collaborators.',
+      'Coordinating business operations and supporting steady project execution.',
     ],
   },
 ];

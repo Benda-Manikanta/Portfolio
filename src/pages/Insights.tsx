@@ -6,9 +6,18 @@ import EditorialLink from '../components/UI/EditorialLink';
 import { insightsData, insightTopics } from '../data/insights';
 import { InsightTopic } from '../types/portfolio';
 import { profileData } from '../data/profile';
+import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 const Insights: React.FC = () => {
   const [activeTopic, setActiveTopic] = useState<'All' | InsightTopic>('All');
+  const linkedinProfile = profileData.socialProfiles.find((s) => s.id === 'linkedin');
+
+  useDocumentMeta({
+    title: `Insights — ${profileData.name}`,
+    description:
+      'Thoughts, Ideas & Perspectives on entrepreneurship, business development, strategy, leadership, and building businesses.',
+    canonicalPath: '/insights',
+  });
 
   const filteredArticles =
     activeTopic === 'All'
@@ -22,8 +31,8 @@ const Insights: React.FC = () => {
         <div className="editorial-container">
           <SectionHeader
             eyebrow="Insights"
-            title="Notes on building companies, business development, and strategy."
-            lead="An editorial space reserved for future essays and practical reflections drawn from real commercial work."
+            title="Thoughts, Ideas & Perspectives"
+            lead="An editorial section reserved for essays and reflections on entrepreneurship, business development, strategy, leadership, and company building."
           />
         </div>
       </section>
@@ -31,7 +40,6 @@ const Insights: React.FC = () => {
       {/* Topic Filter & Publication Archive */}
       <section className="border-t border-hairline py-16 sm:py-20">
         <div className="editorial-container space-y-12">
-          {/* Topic Controls */}
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -81,7 +89,6 @@ const Insights: React.FC = () => {
             </div>
           </div>
 
-          {/* Articles or Forthcoming State */}
           {filteredArticles.length > 0 ? (
             <div className="border-y border-hairline">
               {filteredArticles.map((article) => (
@@ -104,9 +111,11 @@ const Insights: React.FC = () => {
                   Essays are published here only when there is something thoughtful and firsthand worth sharing—without filler commentary or scheduled noise.
                 </p>
                 <div className="flex flex-wrap items-center gap-6 pt-1">
-                  <EditorialLink href={profileData.links.linkedin.href} external variant="secondary">
-                    Follow on LinkedIn
-                  </EditorialLink>
+                  {linkedinProfile && (
+                    <EditorialLink href={linkedinProfile.href} external variant="secondary">
+                      Follow on LinkedIn
+                    </EditorialLink>
+                  )}
                   <EditorialLink to="/contact" variant="inline">
                     Start a conversation
                   </EditorialLink>

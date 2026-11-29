@@ -5,7 +5,10 @@ import Layout from './components/Layout/Layout';
 import Home from './pages/Home';
 import About from './pages/About';
 import Experience from './pages/Experience';
-import Ventures from './pages/Ventures';
+import Company from './pages/Company';
+import Services from './pages/Services';
+import Technology from './pages/Technology';
+import Roadmap from './pages/Roadmap';
 import Projects from './pages/Projects';
 import ProjectDetail from './pages/ProjectDetail';
 import Insights from './pages/Insights';
@@ -23,7 +26,11 @@ const AnimatedRoutes: React.FC = () => {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/experience" element={<Experience />} />
-        <Route path="/ventures" element={<Ventures />} />
+        <Route path="/company" element={<Company />} />
+        <Route path="/ventures" element={<Navigate to="/company" replace />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/technology" element={<Technology />} />
+        <Route path="/roadmap" element={<Roadmap />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/projects/:slug" element={<ProjectDetail />} />
         <Route path="/work" element={<Navigate to="/projects" replace />} />
@@ -38,9 +45,11 @@ const AnimatedRoutes: React.FC = () => {
 };
 
 function App() {
+  const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, '') || undefined;
+
   return (
     <ThemeProvider>
-      <Router>
+      <Router basename={routerBasename}>
         <Layout>
           <AnimatedRoutes />
         </Layout>

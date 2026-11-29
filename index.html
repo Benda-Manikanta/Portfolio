@@ -4,41 +4,57 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Manikanta Benda — Founder | Business Development | Technology &amp; Entrepreneurship</title>
+    <link rel="canonical" href="https://benda-manikanta.github.io/Portfolio/" />
+    <title>Manikanta Benda — Co-Founder, PORT AI ENGINEERS PRIVATE LIMITED</title>
 
     <!-- Primary Meta Tags -->
     <meta
       name="description"
-      content="Manikanta Benda is a founder and business-development professional in Hyderabad, India, focused on entrepreneurship, strategic partnerships, opportunity research, and business growth."
+      content="Explore the personal portfolio of Manikanta Benda, Co-Founder of PORT AI ENGINEERS PRIVATE LIMITED, covering business development, entrepreneurship, engineering services, and technology initiatives."
     />
     <meta
       name="keywords"
-      content="Manikanta Benda, Founder, Business Development, Entrepreneurship, Business Strategy, Strategic Partnerships, Hyderabad"
+      content="Manikanta Benda, Co-Founder, PORT AI ENGINEERS PRIVATE LIMITED, Business Development, Entrepreneurship, Plant Engineering, Piping Engineering, Hyderabad"
     />
     <meta name="author" content="Manikanta Benda" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://manikantabenda.online/" />
+    <meta property="og:url" content="https://benda-manikanta.github.io/Portfolio/" />
+    <meta property="og:site_name" content="Manikanta Benda — Portfolio" />
     <meta
       property="og:title"
-      content="Manikanta Benda — Founder | Business Development | Technology &amp; Entrepreneurship"
+      content="Manikanta Benda — Co-Founder, PORT AI ENGINEERS PRIVATE LIMITED"
     />
     <meta
       property="og:description"
-      content="Building businesses through relationships, ideas and execution."
+      content="Explore my professional journey, entrepreneurial work and PORT AI ENGINEERS company profile."
+    />
+    <meta
+      property="og:image"
+      content="https://benda-manikanta.github.io/Portfolio/images/og-preview.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Manikanta Benda — Co-Founder, PORT AI ENGINEERS PRIVATE LIMITED"
     />
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary" />
-    <meta property="twitter:url" content="https://manikantabenda.online/" />
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://benda-manikanta.github.io/Portfolio/" />
     <meta
-      property="twitter:title"
-      content="Manikanta Benda — Founder | Business Development | Technology &amp; Entrepreneurship"
+      name="twitter:title"
+      content="Manikanta Benda — Co-Founder, PORT AI ENGINEERS PRIVATE LIMITED"
     />
     <meta
-      property="twitter:description"
-      content="Building businesses through relationships, ideas and execution."
+      name="twitter:description"
+      content="Explore my professional journey, entrepreneurial work and PORT AI ENGINEERS company profile."
+    />
+    <meta
+      name="twitter:image"
+      content="https://benda-manikanta.github.io/Portfolio/images/og-preview.png"
     />
 
     <!-- Typography: Newsreader (Editorial Display), Inter (Body & UI), IBM Plex Mono (Indices & Metadata) -->
@@ -75,7 +91,8 @@
             .map(function (s) {
               return s.replace(/~and~/g, '&');
             })
-            .join('?');
+            .join('?')
+            .replace(/^\/+/, '/');
           window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
         }
       })(window.location);

@@ -1,35 +1,54 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle2, MapPin } from 'lucide-react';
 import PageTransition from '../components/UI/PageTransition';
 import SectionHeader from '../components/UI/SectionHeader';
 import EditorialLink from '../components/UI/EditorialLink';
+import NetworkingSection from '../components/UI/NetworkingSection';
+import PortfolioLinkBar from '../components/UI/PortfolioLinkBar';
 import { profileData } from '../data/profile';
-import { educationData } from '../data/education';
+import { companyData } from '../data/company';
+import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 const Home: React.FC = () => {
   const { home } = profileData;
-  const primaryEducation = educationData[0];
+
+  useDocumentMeta({
+    title: `${profileData.name} — ${profileData.designation}`,
+    description: profileData.shareMeta.text,
+    canonicalPath: '/',
+  });
 
   return (
     <PageTransition>
       {/* Hero */}
-      <section className="pt-12 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32">
-        <div className="editorial-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-end">
-            <div className="lg:col-span-8 space-y-8">
-              <div className="space-y-5">
-                <p className="eyebrow-label">{home.eyebrow}</p>
-                <h1 className="font-serif text-[2.45rem] sm:text-5xl lg:text-[3.6rem] leading-[1.07] tracking-[-0.025em] font-normal text-ink">
+      <section className="pt-10 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+        <div className="editorial-container space-y-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+            <div className="lg:col-span-7 space-y-7">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-warmGrey">
+                  <span className="inline-flex items-center gap-1.5 uppercase tracking-[0.12em]">
+                    <MapPin size={12} strokeWidth={1.75} className="text-accent" />
+                    {home.eyebrow}
+                  </span>
+                </div>
+
+                <h1 className="font-serif text-[2.35rem] sm:text-5xl lg:text-[3.35rem] leading-[1.08] tracking-[-0.025em] font-normal text-ink">
                   {home.heroHeadline}
                 </h1>
-                <p className="text-base sm:text-lg lg:text-[1.15rem] leading-[1.7] text-slateInk max-w-2xl">
+
+                <p className="text-base sm:text-lg leading-[1.7] text-slateInk max-w-2xl">
                   {home.heroSupport}
+                </p>
+
+                <p className="pt-1 font-mono text-xs sm:text-[13px] tracking-[0.04em] text-warmGrey border-l-2 border-accent pl-3.5">
+                  {profileData.headline}
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
-                <EditorialLink to="/projects" variant="primary">
+                <EditorialLink to="/company" variant="primary">
                   {home.primaryCta}
                 </EditorialLink>
                 <EditorialLink to="/about" variant="secondary">
@@ -41,56 +60,34 @@ const Home: React.FC = () => {
               </div>
             </div>
 
-            {/* Identity Dossier Column */}
-            <aside
-              aria-label="Profile Summary"
-              className="lg:col-span-4 border border-hairline bg-surface rounded-lg p-6 sm:p-7 space-y-5"
-            >
-              <div className="flex items-center justify-between border-b border-hairline pb-4">
-                <span className="eyebrow-label">Profile</span>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-warmGrey">
-                  <MapPin size={12} strokeWidth={1.75} />
-                  {profileData.location}
-                </span>
-              </div>
-
-              <div className="space-y-1.5">
-                <p className="font-serif text-xl text-ink">{profileData.name}</p>
-                <p className="text-sm text-slateInk leading-relaxed">{profileData.headline}</p>
-              </div>
-
-              {primaryEducation && (
-                <div className="pt-2 border-t border-hairline space-y-1">
-                  <p className="eyebrow-label">Education</p>
-                  <p className="text-sm text-ink">{primaryEducation.degree}</p>
-                  <p className="text-xs text-warmGrey">
-                    {primaryEducation.institution} · {primaryEducation.period}
-                  </p>
+            {/* Formal Portrait Presentation */}
+            <div className="lg:col-span-5">
+              <figure className="max-w-md mx-auto lg:max-w-none border border-hairline bg-surface rounded-lg overflow-hidden shadow-editorial dark:shadow-editorialDark">
+                <div className="aspect-square overflow-hidden bg-subtle">
+                  <img
+                    src={profileData.portraitImage}
+                    alt={profileData.portraitAlt}
+                    className="w-full h-full object-cover object-top"
+                    loading="eager"
+                    decoding="async"
+                  />
                 </div>
-              )}
-
-              <div className="pt-2 border-t border-hairline flex items-center gap-5 text-sm">
-                <a
-                  href={profileData.links.linkedin.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-slateInk hover:text-accent transition-colors"
-                >
-                  <span>LinkedIn</span>
-                  <ArrowUpRight size={14} strokeWidth={1.75} />
-                </a>
-                <a
-                  href={profileData.links.github.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-slateInk hover:text-accent transition-colors"
-                >
-                  <span>GitHub</span>
-                  <ArrowUpRight size={14} strokeWidth={1.75} />
-                </a>
-              </div>
-            </aside>
+                <figcaption className="px-5 py-4 border-t border-hairline flex items-center justify-between gap-4 bg-surface">
+                  <div>
+                    <p className="font-serif text-lg text-ink leading-tight">{profileData.name}</p>
+                    <p className="text-xs text-warmGrey mt-0.5">
+                      Co-Founder — {companyData.legalName}
+                    </p>
+                  </div>
+                  <span className="font-mono text-[11px] text-warmGrey shrink-0">
+                    {profileData.location}
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
           </div>
+
+          <PortfolioLinkBar />
         </div>
       </section>
 
@@ -102,7 +99,7 @@ const Home: React.FC = () => {
               <div className="lg:sticky lg:top-28">
                 <SectionHeader
                   index="01"
-                  eyebrow="Practice"
+                  eyebrow="Personal Focus"
                   title={home.pillarsHeading}
                   lead={home.pillarsSubheading}
                   as="h2"
@@ -134,11 +131,93 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Editorial Pathways */}
+      {/* Company Presentation — PORT AI ENGINEERS PRIVATE LIMITED */}
+      <section className="border-t border-hairline py-20 sm:py-24 bg-surface/60">
+        <div className="editorial-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-5 space-y-5">
+              <SectionHeader
+                index="02"
+                eyebrow={`Company · ${companyData.positioning}`}
+                title={companyData.legalName}
+                lead={companyData.overview.lead}
+                as="h2"
+              />
+              <div className="flex flex-wrap items-center gap-4 pt-1">
+                <EditorialLink to="/company" variant="primary">
+                  Company Overview
+                </EditorialLink>
+                <a
+                  href={companyData.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-accent transition-colors underline decoration-hairlineStrong underline-offset-4"
+                >
+                  <span>portaiengineers.com</span>
+                  <ArrowUpRight size={14} strokeWidth={1.75} />
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 border border-hairline bg-surface rounded-lg p-7 sm:p-8 space-y-6">
+              <div className="space-y-3">
+                <p className="eyebrow-label text-accent">Mission</p>
+                <p className="font-serif text-xl leading-[1.4] text-ink">
+                  {companyData.mission.statement}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-hairline">
+                {companyData.certifications.map((cert) => (
+                  <div
+                    key={cert.id}
+                    className="border border-hairline bg-canvas rounded-md p-4 space-y-1"
+                  >
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.08em] text-accent">
+                      <CheckCircle2 size={12} />
+                      <span>{cert.status}</span>
+                    </div>
+                    <p className="text-sm font-medium text-ink">{cert.name}</p>
+                    {cert.code && (
+                      <p className="text-xs font-mono text-warmGrey">{cert.code}</p>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-4 border-t border-hairline grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <Link
+                  to="/services"
+                  className="group flex items-center justify-between px-4 py-3 rounded-md border border-hairline bg-canvas text-sm font-medium text-ink hover:border-accent hover:text-accent transition-colors"
+                >
+                  <span>Services</span>
+                  <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+                <Link
+                  to="/technology"
+                  className="group flex items-center justify-between px-4 py-3 rounded-md border border-hairline bg-canvas text-sm font-medium text-ink hover:border-accent hover:text-accent transition-colors"
+                >
+                  <span>Technology</span>
+                  <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+                <Link
+                  to="/roadmap"
+                  className="group flex items-center justify-between px-4 py-3 rounded-md border border-hairline bg-canvas text-sm font-medium text-ink hover:border-accent hover:text-accent transition-colors"
+                >
+                  <span>5-Year Roadmap</span>
+                  <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Portfolio Index Pathways */}
       <section className="border-t border-hairline py-20 sm:py-24">
         <div className="editorial-container space-y-12">
           <SectionHeader
-            index="02"
+            index="03"
             eyebrow="Index"
             title={home.pathwaysHeading}
             as="h2"
@@ -178,24 +257,8 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Restrained Closing Band */}
-      <section className="border-t border-hairline py-20 sm:py-24 bg-surface/60">
-        <div className="editorial-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8 space-y-3">
-              <p className="eyebrow-label">Open Dialogue</p>
-              <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.15rem] leading-[1.2] font-normal text-ink max-w-2xl">
-                Always open to conversations around new ventures, strategic partnerships, and thoughtful work.
-              </h2>
-            </div>
-            <div className="lg:col-span-4 lg:flex lg:justify-end">
-              <EditorialLink to="/contact" variant="primary">
-                Get in touch
-              </EditorialLink>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Dedicated Professional Networking Section */}
+      <NetworkingSection indexLabel="04" />
     </PageTransition>
   );
 };

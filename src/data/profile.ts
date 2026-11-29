@@ -1,124 +1,177 @@
 import { ProfileData } from '../types/portfolio';
 
+export const INQUIRY_TOPICS = [
+  'Business Collaboration',
+  'Strategic Partnership',
+  'Business Opportunity',
+  'Engineering Services',
+  'EPC Partnership',
+  'Investor Enquiry',
+  'PORT AI COPILOT Early Access',
+  'Professional Networking',
+  'General Enquiry',
+] as const;
+
+const assetBase = import.meta.env.BASE_URL || '/';
+const withBase = (path: string) =>
+  `${assetBase.endsWith('/') ? assetBase : `${assetBase}/`}${path.replace(/^\/+/, '')}`;
+
 /**
- * Centralized identity, editorial copy, and public links for Manikanta Benda.
- * Update email, portraitImage, or section copy here without modifying page components.
+ * Centralized identity, editorial copy, photographs, and public profiles for Manikanta Benda.
+ * Keep personal positioning focused on business development, entrepreneurship, and leadership.
  */
 export const profileData: ProfileData = {
   name: 'Manikanta Benda',
   monogram: 'MB',
-  headline: 'Founder | Business Development | Technology & Entrepreneurship',
+  designation: 'Co-Founder — PORT AI ENGINEERS PRIVATE LIMITED',
+  headline: 'Co-Founder | Business Development | Technology & Entrepreneurship',
   location: 'Hyderabad, India',
-  coordinates: '17.3850° N, 78.4867° E',
-  // Professional email placeholder — update to your active custom domain inbox when ready.
-  email: 'contact@manikantabenda.online',
-  isEmailPlaceholder: true,
-  domain: 'manikantabenda.online',
-  // Optional: drop an image in /public/images/portrait.jpg and set portraitImage: '/images/portrait.jpg'
-  portraitImage: undefined,
-  portraitAlt: 'Manikanta Benda',
-  links: {
-    linkedin: {
+  email: 'manikanta.benda@portaiengineers.com',
+  publicPortfolioUrl: 'https://benda-manikanta.github.io/Portfolio/',
+  shareMeta: {
+    title: 'Manikanta Benda — Founder & Co-Founder',
+    text: 'Explore my professional journey, entrepreneurial work and PORT AI ENGINEERS company profile.',
+  },
+  siteDomain: undefined,
+  // Set to a public PDF path once ready to enable resume download
+  resumeUrl: undefined,
+  portraitImage: withBase('images/profile.jpg'),
+  portraitAlt: 'Formal studio portrait of Manikanta Benda in a navy blazer and white shirt',
+  personalImage: withBase('images/personal.jpg'),
+  personalAlt: 'Manikanta Benda outdoors near a heritage stone structure and water tank',
+  socialProfiles: [
+    {
+      id: 'tg10x',
+      label: 'TG10X',
+      href: 'https://tg10x.com/u/manikanta-benda-6623',
+      handle: 'tg10x.com/u/manikanta-benda-6623',
+      roleLabel: 'Entrepreneur & Professional Network',
+      description:
+        'Connect with me on TG10X to discuss entrepreneurship, business partnerships, and new commercial initiatives.',
+      featured: true,
+    },
+    {
+      id: 'linkedin',
       label: 'LinkedIn',
       href: 'https://linkedin.com/in/manikanta0320/',
       handle: 'linkedin.com/in/manikanta0320',
+      roleLabel: 'Professional Profile',
+      description: 'Professional background, company updates, and ongoing connections.',
     },
-    github: {
+    {
+      id: 'github',
       label: 'GitHub',
       href: 'https://github.com/Benda-Manikanta',
       handle: 'github.com/Benda-Manikanta',
+      roleLabel: 'Public Repositories',
+      description: 'Public web repositories and technical projects shared openly.',
     },
+    {
+      id: 'instagram',
+      label: 'Instagram',
+      href: 'https://www.instagram.com/mani.____07/',
+      handle: '@mani.____07',
+      roleLabel: 'Personal Updates',
+      description: 'Moments outside formal work, travel, and everyday life.',
+    },
+  ],
+  networking: {
+    heading: "Let's Connect & Build Relationships",
+    supportingText:
+      "I'm always interested in connecting with founders, entrepreneurs, professionals and people working on meaningful business opportunities.",
   },
   home: {
-    eyebrow: 'Hyderabad, India · Founder & Business Development',
+    eyebrow: 'Hyderabad, India',
     heroHeadline: 'Building businesses through relationships, ideas and execution.',
     heroSupport:
-      "I'm Manikanta Benda, a founder and business-development professional focused on building businesses, developing strategic relationships and turning opportunities into meaningful work.",
-    primaryCta: 'Explore my work',
-    secondaryCta: 'About me',
-    tertiaryCta: 'Get in touch',
+      "I'm Manikanta Benda, a co-founder and business-development professional focused on building businesses, developing strategic relationships and turning opportunities into meaningful work.",
+    primaryCta: 'Explore My Work',
+    secondaryCta: 'About Me',
+    tertiaryCta: 'Get in Touch',
     pillarsHeading: 'Where I focus my time',
     pillarsSubheading:
-      'My work sits at the intersection of commercial strategy, technology, and hands-on venture building.',
+      'My personal focus sits across business development, business strategy, partnerships, and company building.',
     pillars: [
       {
         index: '01',
-        title: 'Entrepreneurship & Venture Building',
+        title: 'Entrepreneurship & Company Building',
         description:
-          'Turning early concepts into structured initiatives through market validation, clear positioning, and patient execution.',
+          'Co-founding and growing PORT AI ENGINEERS PRIVATE LIMITED—turning real market needs into dependable business operations and long-term value.',
       },
       {
         index: '02',
-        title: 'Business Development & Partnerships',
+        title: 'Business Development & Strategic Partnerships',
         description:
-          'Cultivating trust-based relationships with founders, decision-makers, and partners to unlock durable commercial growth.',
+          'Building steady, trust-based relationships with EPC companies, business owners, and partners to create lasting commercial work.',
       },
       {
         index: '03',
         title: 'Business Strategy & Opportunity Research',
         description:
-          'Studying industries, customer workflows, and commercial dynamics to spot practical problems worth solving.',
+          'Studying industries, client workflows, and market gaps to identify practical business opportunities.',
       },
       {
         index: '04',
-        title: 'Product & Business Execution',
+        title: 'Leadership & Business Operations',
         description:
-          'Bridging technical understanding with commercial reality so products and services serve real operational needs.',
+          'Keeping communication clear, delivery well-coordinated, and operating habits consistent across teams and client assignments.',
       },
     ],
     pathwaysHeading: 'Explore the portfolio',
     pathways: [
       {
         index: '01',
-        label: 'Background',
+        label: 'Personal Profile',
         title: 'About & Philosophy',
         description:
-          'Personal context on my background in Computer Science, transition toward entrepreneurship, and how I approach business.',
+          'My background, entrepreneurial path, business interests, working philosophy, and perspective outside of work.',
         to: '/about',
         cta: 'Read about me',
       },
       {
         index: '02',
-        label: 'Track Record',
-        title: 'Experience & Education',
+        label: 'Experience & Education',
+        title: 'Areas of Work & Education',
         description:
-          'An overview of my professional experience across business development alongside academic grounding from Osmania University.',
+          'Responsibilities across business development and client relationships alongside my degree from Aurora Degree & PG College, Osmania University.',
         to: '/experience',
-        cta: 'View timeline',
+        cta: 'View experience',
       },
       {
         index: '03',
-        label: 'Initiatives',
-        title: 'Ventures & Projects',
+        label: 'Company Profile',
+        title: 'PORT AI ENGINEERS PRIVATE LIMITED',
         description:
-          'Structured spaces for approved company initiatives, confirmed project breakdowns, and ongoing work.',
-        to: '/ventures',
-        cta: 'View ventures',
+          'Engineering design capabilities, industries served, engineering software, Innovation & Technology initiatives, and our five-year roadmap.',
+        to: '/company',
+        cta: 'Explore the company',
       },
       {
         index: '04',
-        label: 'Writing',
-        title: 'Editorial Insights',
+        label: 'Roadmap & Writing',
+        title: 'Five-Year Vision & Insights',
         description:
-          'A dedicated publication index for forthcoming notes on entrepreneurship, partnerships, and company building.',
-        to: '/insights',
-        cta: 'Explore insights',
+          'Our proposed five-year direction for growing the engineering organization alongside planned writing topics.',
+        to: '/roadmap',
+        cta: 'View 5-year roadmap',
       },
     ],
   },
   about: {
     eyebrow: 'About',
-    title: 'Grounded in technology, driven by business building.',
+    title: 'Grounded in technology, focused on building businesses.',
     lead:
-      "I'm Manikanta Benda, based in Hyderabad, India. My work brings together a foundation in computer science with practical experience in business development, strategic partnerships, and entrepreneurship.",
+      "I'm Manikanta Benda, Co-Founder of PORT AI ENGINEERS PRIVATE LIMITED, based in Hyderabad, India. My work brings together entrepreneurship, business development, and practical business strategy.",
+    whoIAm:
+      'I approach business with curiosity and patience. With a background in Computer Science and hands-on experience in business development and client communication, I focus on finding practical market opportunities and building lasting working relationships around them.',
     sections: [
       {
         id: 'background',
         index: '01',
         heading: 'Professional Background',
         paragraphs: [
-          'After completing my undergraduate studies in Computer Science at Osmania University, I moved directly into commercial and operational roles focused on business development and partner coordination.',
-          'Working closely with organizations, clients, and cross-functional teams taught me how businesses actually earn trust—not through polished decks, but through consistent follow-through, attentive listening, and solving tangible operational friction.',
+          'After completing my Bachelor of Science (B.Sc. MECS) at Aurora Degree & PG College under Osmania University, I moved directly into commercial and operational work centered on business development, stakeholder communication, and partner coordination.',
+          'Working across everyday business conversations taught me how companies earn trust—not through big promises, but by listening carefully, following through reliably, and solving practical day-to-day issues.',
         ],
       },
       {
@@ -126,26 +179,26 @@ export const profileData: ProfileData = {
         index: '02',
         heading: 'Entrepreneurial Journey',
         paragraphs: [
-          'Over time, my curiosity naturally shifted from executing within existing playbooks toward questioning how opportunities are found, shaped, and turned into independent businesses.',
-          'Today, my focus is on building ventures and commercial initiatives from the ground up—identifying where real customer value lies, assembling the right relationships around an idea, and establishing disciplined systems for growth.',
+          'Over time, my focus moved from working within established routines to understanding how market opportunities are found, shaped, and turned into independent businesses.',
+          'Today, as Co-Founder of PORT AI ENGINEERS PRIVATE LIMITED and through ongoing business-development efforts, I spend my time building relationships with EPC companies and industrial clients, shaping commercial direction, and strengthening operations.',
         ],
       },
       {
         id: 'interests',
         index: '03',
-        heading: 'Business Interests',
+        heading: 'Professional Interests',
         paragraphs: [
-          'I spend much of my energy studying business strategy, opportunity research, product-led growth, and long-horizon partnership models across technology-enabled services and software.',
-          'I am particularly drawn to early-stage problems where clarity of thought, relationship depth, and steady commercial execution make the decisive difference.',
+          'I enjoy studying business strategy, researching commercial opportunities, building strategic partnerships, and growing organizations that connect technical work with dependable client service.',
+          'I am drawn to early-stage challenges where clear positioning, steady execution, and strong relationships determine whether an idea becomes a lasting company.',
         ],
       },
       {
         id: 'philosophy',
         index: '04',
-        heading: 'Working Philosophy',
+        heading: 'Professional Philosophy',
         paragraphs: [
-          'Good business development is built on credibility and alignment. I believe in straightforward communication, respecting the time and priorities of everyone at the table, and avoiding short-term tactics that erode long-term trust.',
-          'When evaluating any partnership or initiative, I prefer simple structures, clear ownership, and steady compounding progress over unnecessary complexity.',
+          'Good business development starts with honesty and fairness. I believe in clear communication, respecting what matters to everyone at the table, and never trading long-term trust for quick wins.',
+          'In operations and partnerships alike, I prefer straightforward plans, clear accountability, and steady work that builds value over time.',
         ],
       },
       {
@@ -153,42 +206,76 @@ export const profileData: ProfileData = {
         index: '05',
         heading: 'Long-Term Ambitions',
         paragraphs: [
-          'Long term, I aim to build and grow enduring companies rooted in real market demand—organizations respected equally for the quality of their work and the integrity of their relationships.',
-          'Whether collaborating with fellow founders, advising on commercial growth, or launching new initiatives from Hyderabad, I value meaningful work with people who think in years rather than weeks.',
+          'Over the long term, I want to help grow PORT AI ENGINEERS PRIVATE LIMITED into a reliable, scalable engineering organization trusted by EPC partners and industrial clients—while continuing to pursue entrepreneurship and meaningful partnerships.',
+          'Whether working alongside investors, EPC teams, business owners, or colleagues, I value people who care about building things that hold up over years.',
         ],
       },
     ],
     principles: [
       {
         title: 'Relationships before transactions',
-        detail: 'Durable commercial outcomes follow genuine trust and shared incentives.',
+        detail: 'Lasting business results come from real trust and aligned expectations.',
       },
       {
         title: 'Clarity in research',
-        detail: 'Understand the customer problem thoroughly before designing the solution.',
+        detail: 'Understand what a client actually needs before proposing a solution.',
       },
       {
-        title: 'Disciplined execution',
-        detail: 'Ideas matter only when paired with consistent, accountable follow-through.',
+        title: 'Steady execution',
+        detail: 'Good ideas matter only when backed by consistent follow-through.',
       },
       {
-        title: 'Long-term orientation',
-        detail: 'Favor steady, sustainable business foundations over short-lived optics.',
+        title: 'Long-term thinking',
+        detail: 'Build solid operating habits rather than chasing short-lived attention.',
       },
     ],
+    beyondWork: {
+      title: 'Beyond Work',
+      subtitle:
+        'A look at the curiosity, travel, and personal rhythms outside formal meetings that shape how I think.',
+      photoCaption:
+        'Stepping away from the desk to observe, reflect, and gather perspective.',
+      themes: [
+        {
+          id: 'entrepreneurship',
+          title: 'Entrepreneurship',
+          summary:
+            'Observing how independent businesses take shape, how operators solve everyday problems, and how early ideas mature.',
+          details: [
+            'Following founder journeys and how early teams build trust with their first clients.',
+            'Collecting business observations for future notes and writing.',
+          ],
+        },
+        {
+          id: 'travel',
+          title: 'Travel',
+          summary:
+            'Spending time outdoors and visiting new places to slow down, notice details, and return with clearer perspective.',
+          details: [
+            'Travel notes and specific places can be added here whenever shared.',
+          ],
+        },
+        {
+          id: 'personal-interests',
+          title: 'Personal Interests',
+          summary:
+            'Reading, quiet reflection, conversations with thoughtful people, and paying attention to how businesses and communities grow.',
+          details: [
+            'Additional personal notes, books, or interests can be added directly in profile data.',
+          ],
+        },
+      ],
+    },
   },
   contact: {
     eyebrow: 'Contact',
     title: "Let's start a thoughtful conversation.",
     lead:
-      'I am open to conversations around entrepreneurship, strategic partnerships, business development, and meaningful professional opportunities.',
-    availabilityNote: 'Based in Hyderabad, India · Open to domestic and international collaboration.',
-    inquiryTopics: [
-      'Entrepreneurship & Venture Collaboration',
-      'Business Development & Partnerships',
-      'Strategy & Opportunity Research',
-      'Career & Leadership Opportunities',
-      'General Inquiry',
-    ],
+      'Whether you are exploring an engineering services requirement, EPC partnership, investor conversation, or early access to PORT AI COPILOT, write directly or connect through my profiles.',
+    availabilityNote: 'Based in Hyderabad, India · Open to domestic and international conversations.',
+    writeANoteTitle: 'Write a Note',
+    writeANoteSubtitle:
+      'Enquiries are structured for manikanta.benda@portaiengineers.com when paired with a serverless email backend.',
+    inquiryTopics: INQUIRY_TOPICS,
   },
 };
